@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Gaming Products</title>
+</head>
+<body onload="LoadCookie(), LoadTopSellers(), LoadCProducts()">
+    <header>
+        <nav class="navbar navbar-expand-lg bg-black">
+            <div class="container-fluid">
+                <a class="navbar-brand OT" href="./index.html">Gaming Pro</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="OpenCategory(0)">Mouse</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="OpenCategory(1)">Keyboard</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="OpenCategory(2)">Streaming</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="OpenCategory(3)">Monitor</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./products.html">Products</a>
+                        </li>
+                        <li>
+                            <a class="nav-link" href="./cart.html">Payments</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex w-25" role="search">
+                        <input id="SB" class="form-control text-center focus-ring focus-ring-warning me-2 sc" type="text"
+                            placeholder="Search" aria-label="Search" onfocus="LoadSearch()" />
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="CBG" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item carousel-image bg-img-1 active"></div>
+            <div class="carousel-item carousel-image bg-img-2"></div>
+            <div class="carousel-item carousel-image bg-img-3"></div>
+        </div>
+    </div>
+    <div class="pb-5">
+        <div class="container">
+            <p class="text-center fs-1">CATEGORIES</p>
+            <div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="25" aria-valuemin="0"
+                aria-valuemax="100" style="height: 2px">
+                <div class="progress-bar" style="width: 100%"></div>
+            </div>
+            <div class="row mt-4">
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0" onclick="OpenCategory(0)">
+                        <img src="./images.jpeg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Mouse</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0" onclick="OpenCategory(1)">
+                        <img src="./41xkB+4WPLL._QL92_SH45_SS200_.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Keyboard</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./ek-fluid-gaming-product-listing-conqueror-intel-4090-image-1.png" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Gaming</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./hyperx-pulsefire-mat-l-200x200.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Pads</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./Lenovo ThinkPlus G86A RGB Wired Gaming Headset 3.5mm + USB Black (1)-200x200.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Headset</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./650426_417980_01_front_thumbnail.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Gamepad</p>
+                    </a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0" onclick="OpenCategory(2)">
+                        <img src="./5780.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Streaming</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0" onclick="OpenCategory(3)">
+                        <img src="./sccfsxxtpvqfb4a3duuk.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Monitor</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./rog_ally_handheld_gaming_console.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Tablet</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./pa1021427.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">USB</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./Pc gamer high quality Core A8 9600240G SSDA8 7680500G HDD8G RAM 16G RAM desKtop computer gaming computers for gaming 0-200x200.jpg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Cooling</p>
+                    </a>
+                </div>
+                <div class="Ch col">
+                    <a href="#" class="link-underline link-underline-opacity-0">
+                        <img src="./images2.jpeg" class="rounded-circle mx-auto d-block" width="100" height="100" alt="">
+                        <p class="text-center text-black">Speakers</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bg-dark pb-4">
+        <div class="container">
+            <p class="text-center fs-2 fw-bold OT">Top Sellers</p>
+            <div class="row" id="topsellers"></div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Products</h1>
+        <div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="25" aria-valuemin="0"
+            aria-valuemax="100" style="height: 1px">
+            <div class="progress-bar" style="width: 14%"></div>
+        </div>
+    </div>
+    <div id="PGS" class="carousel carousel-dark slide mb-4">
+        <div class="container">
+            <div class="carousel-inner" id="cp"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#PGS" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#PGS" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <footer class="bg-black">
+        <div class="container">
+            <p class="m-0 py-3 fs-6 OT">Copy Right @ 2025</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>

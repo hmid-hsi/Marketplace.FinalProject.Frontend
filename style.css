@@ -1,0 +1,132 @@
+.bg-img-1 {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("./1920-x-1080-hd-gaming-gada9dn7qgjm58dx.jpg");
+}
+.bg-img-2 {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("./1920-x-1080-hd-gaming-wncpxf9w45vlguif.jpg");
+}
+.bg-img-3 {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("./battlefield-3-1920-x-1080-hd-gaming-d8e4yc3bhw5ykcdx.jpg");
+}
+.bg-img-blur {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url("https://static.vecteezy.com/system/resources/thumbnails/017/620/583/small_2x/abstract-color-gradient-background-film-grain-texture-blurred-orange-gray-white-free-forms-on-black-copy-space-photo.jpg");
+}
+.bg-transparent {
+    backdrop-filter: blur(5px);
+}
+.carousel-image {
+    height: 500px;
+}
+.btn-outline-primary {
+    color: orange !important;
+    border-color: orange !important;
+}
+.progress-bar {
+    background-color: orange !important;
+}
+.nav-link {
+    color: white !important;
+}
+.sc {
+    color: orange !important;
+    border-color: orange !important;
+    background-color: black !important;
+}
+.OT {
+    color: orange !important;
+}
+.si {
+    font-size: 200px;
+}
+.inp {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0);
+}
+.sidebar {
+    width: 55px;
+    min-width: 55px;
+    transition: 1s;
+}
+.sidebar .nav-pills, .sidebar .nav-link {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+}
+a span {
+    display: none;
+}
+.expanded a span {
+    display: inline;
+}
+.expanded {
+    width: 220px;
+}
+.sidebar .nav .active {
+    color: black !important;
+    background-color: orange !important;
+}
+.ow {
+    height: 880px;
+    overflow-y: auto;
+}
+.th {
+    position: sticky;
+    top: 0;
+}
+.card {
+    overflow: hidden;
+    background-color: black !important;
+}
+.card-title {
+    color: orange !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-text {
+    color: white !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.cc {
+    max-height: 80px;
+}
+.navbar .nav-link:hover, .sidebar .nav-link:hover {
+    color: orange !important;
+}
+.sidebar .nav .active:hover {
+    color: white !important;
+    background-color: orange !important;
+}
+.card-img-top:hover {
+    scale: 1.1;
+    transition: 1s;
+}
+.Ch:hover {
+    scale: 1.1;
+    transition: 1s;
+}
+.btn-outline-primary:hover {
+    color: black !important;
+    background-color: orange !important;
+}
+.sc::placeholder {
+    color: white !important;
+}
+.inp::placeholder {
+    color: white;
+}
+.form-check-input:checked {
+    border-color: black !important;
+    background-color: orange !important;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Gaming Products</title>
+</head>
+<body onload="LoadDashboard(), LoadChart(), GetProducts(), GetUsers()">
+    <div class="d-flex">
+        <div class="d-flex flex-column bg-black sidebar shadow-lg" id="sidebar" onpointermove="Expanded()" onpointerleave="Unexpand()">
+            <a href="#" class="nav-link btn btn-dark text-light fs-3"><i class="bi bi-person-circle"></i><span id="duser"> Username</span></a>
+            <hr class="rounded-5 text-light m-2">
+            <ul class="nav nav-pills flex-column" id="sidebarlist">
+                <li class="nav-item py-1"><a href="#" class="nav-link active text-light" data-bs-toggle="tab" data-bs-target="#dashboard"><i class="bi bi-house-door"></i><span> Dashboard</span></a></li>
+                <li class="nav-item py-1"><a href="#" class="nav-link text-light" data-bs-toggle="tab" data-bs-target="#products"><i class="bi bi-basket"></i><span> Products</span></a></li>
+                <li class="nav-item py-1"><a href="#" class="nav-link text-light" data-bs-toggle="tab" data-bs-target="#transactions"><i class="bi bi-credit-card"></i><span> Transactions</span></a></li>
+                <li class="nav-item py-1"><a href="#" class="nav-link text-light" data-bs-toggle="tab" data-bs-target="#customers"><i class="bi bi-people"></i><span> Customers</span></a></li>
+            </ul>
+            <div class="mt-auto">
+                <hr class="rounded-5 text-light m-2">
+                <a href="#" class="nav-link btn btn-dark text-light mb-2 py-2 text-start ps-3" onclick="DeleteCookie()"><i class="bi bi-door-open"></i><span> Logout</span></a>
+            </div>
+        </div>
+        <div class="tab-content w-100" id="tabs">
+            <div class="tab-pane fade show active" id="dashboard">
+                <div class="container-fluid d-flex flex-column vh-100 p-4">
+                    <canvas id="chart"></canvas>
+                </div>
+            </div>
+            <div class="tab-pane fade show" id="products">
+                <div class="container-fluid d-flex flex-column vh-100">
+                    <ul class="nav nav-tabs mt-2">
+                        <li class="nav-item">
+                            <p class="nav-link text-light fs-1 border-2 border-bottom-0 rounded-top-4 bg-dark active">Products</p>
+                        </li>
+                    </ul>
+                    <div class="ow">
+                        <table class="table table-hover table-dark border border-2 border-top-0 text-center">
+                        <thead>
+                            <tr class="th">
+                                <th scope="col"><button type="button" class="btn btn-dark rounded-circle btn-sm" data-bs-toggle="modal" data-bs-target="#itemodal" onclick="ProductCheck(0, null)"><i class="bi bi-plus"></i></button></th>
+                                <th scope="col">Title</th>
+                                <th scope="col">CategoryTitle</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">UnitPrice</th>
+                                <th scope="col">Rate</th>
+                                <th scope="col">Edit</th>
+                                <th scope="col">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productstable"></tbody>
+                    </table>
+                    </div>
+                </div>
+                <div class="modal fade" id="itemodal">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="itemtitle">Product</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-floating">
+                                    <select class="form-select" id="CategoryTitle">
+                                        <option value="0">Mouse</option>
+                                        <option value="1">Keyboard</option>
+                                        <option value="2">Streaming</option>
+                                        <option value="3">Monitor</option>
+                                    </select>
+                                    <label for="floatingSelectGrid">CategoryTitle</label>
+                                </div>
+                                <input type="text" class="form-control form-control-lg my-3" id="Title" placeholder="Title">
+                                <textarea class="form-control form-control-lg" id="Description" rows="3" placeholder="Description"></textarea>
+                                <input type="number" class="form-control form-control-lg my-3" id="Quantity" placeholder="Quantity">
+                                <input type="number" class="form-control form-control-lg" id="UnitPrice" placeholder="UnitPrice">
+                                <input type="number" class="form-control form-control-lg mt-3" id="Rate" placeholder="Rate">
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" onclick="AddProducts()" class="btn btn-outline-success" data-bs-dismiss="modal" id="sub">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show" id="transactions">
+                <div class="container-fluid d-flex flex-column vh-100">
+                    <ul class="nav nav-tabs mt-2">
+                        <li class="nav-item">
+                            <p class="nav-link text-light fs-1 border-2 border-bottom-0 rounded-top-4 bg-dark active">Products</p>
+                        </li>
+                    </ul>
+                    <div class="ow">
+                        <table class="table table-hover table-dark border border-2 border-top-0 text-center">
+                            <thead>
+                                <tr class="th">
+                                    <th scope="col"><button type="button" class="btn btn-dark rounded-circle btn-sm" data-bs-toggle="modal"
+                                            data-bs-target="#itemodal" onclick="ProductCheck(0, null)"><i class="bi bi-plus"></i></button>
+                                    </th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">CategoryTitle</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">UnitPrice</th>
+                                    <th scope="col">Rate</th>
+                                    <th scope="col">Edit</th>
+                                    <th scope="col">Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transtable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade show" id="customers">
+                <div class="container-fluid d-flex flex-column vh-100">
+                    <ul class="nav nav-tabs mt-2">
+                        <li class="nav-item">
+                            <p class="nav-link text-light fs-1 border-2 border-bottom-0 rounded-top-4 bg-dark active">Users</p>
+                        </li>
+                    </ul>
+                    <div class="ow">
+                        <table class="table table-hover table-dark border border-2 border-top-0 text-center">
+                            <thead>
+                                <tr class="th">
+                                    <th scope="col">Id</th>
+                                    <th scope="col">FirstName</th>
+                                    <th scope="col">LastName</th>
+                                    <th scope="col">UserName</th>
+                                    <th scope="col">CellPhone</th>
+                                    <th scope="col">PhoneNumber</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Location</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userstable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>

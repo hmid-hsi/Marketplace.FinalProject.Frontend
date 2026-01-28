@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Gaming Products Sign Up</title>
+</head>
+<body class="bg-img-blur">
+    <div class="container-fluid">
+        <div class="card rounded-5 col-6 mx-auto bg-transparent my-5">
+            <div class="card-body">
+                <div class="my-auto d-grid gap-2 col-8 mx-auto">
+                    <i class="bi bi-person-circle text-center si"></i>
+                    <p class="text-danger text-center fs-5 d-none fw-bold" id="invalid"></p>
+                    <div class="row border-bottom border-white pb-2">
+                        <div class="col-11">
+                            <input type="text" id="firstname" class="inp border border-0 w-100" placeholder="FirstName">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-person-vcard float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2 my-4">
+                        <div class="col-11">
+                            <input type="text" id="lastname" class="inp border border-0 w-100" placeholder="LastName">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-person-vcard float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2">
+                        <div class="col-11">
+                            <input type="text" id="username" class="inp border border-0 w-100" placeholder="Username">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-person-vcard float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2 my-4">
+                        <div class="col-11">
+                            <input type="email" id="email" class="inp border border-0 w-100" placeholder="Email">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-envelope float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2">
+                        <div class="col-11">
+                            <input type="number" id="phonenumber" class="inp border border-0 w-100" placeholder="PhoneNumber">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-telephone float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2 my-4">
+                        <div class="col-11">
+                            <input type="number" id="cellphone" class="inp border border-0 w-100" placeholder="CellPhone">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-phone float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2">
+                        <div class="col-11">
+                            <input type="text" id="location" class="inp border border-0 w-100" placeholder="Location">
+                        </div>
+                        <div class="col-1">
+                            <i class="bi bi-geo-alt float-end"></i>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2 my-4">
+                        <div class="col-11">
+                            <input type="password" id="password" class="inp border border-0 w-100" placeholder="Password">
+                        </div>
+                        <div class="col-1">
+                            <div class="float-end"><i class="bi bi-eye-slash" onclick="TogglePass()" id="togglePas"></i></div>
+                        </div>
+                    </div>
+                    <div class="row border-bottom border-white pb-2">
+                        <div class="col-11">
+                            <input type="password" id="cpassword" class="inp border border-0 w-100" placeholder="Confirm Password">
+                        </div>
+                        <div class="col-1">
+                            <div class="float-end"><i class="bi bi-eye-slash" onclick="ToggleCPass()" id="toggleCPas"></i></div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline-light btn-lg rounded-4 mt-5 mb-4 bg-transparent" onclick="SignUp()">Sign Up</button>
+                    <p class="text-light">Already have an account? <a href="login.html" class="link-secondary link-underline link-underline-opacity-0 link-underline-opacity-100-hover">Login</a></p>
+                    <div class="row">
+                        <div class="col">
+                            <hr>
+                        </div>
+                        <div class="col-1 p-0">
+                            <h5 class="text-body-tertiary text-center">@</h5>
+                        </div>
+                        <div class="col">
+                            <hr>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline-light my-2 btn-lg rounded-4" role="button"><i class="bi bi-google"></i> Google</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
